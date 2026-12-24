@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shefalika Asthana | Senior Electrical Hardware Engineer</title>
+<meta name="description" content="Senior Electrical Hardware Engineer: mixed-signal and power PCB design, hardware bring-up, debug and V&V. Explore three projects on an interactive circuit board.">
+<meta property="og:title" content="Shefalika Asthana | Senior Electrical Hardware Engineer">
+<meta property="og:description" content="Mixed-signal and power PCB design, hardware bring-up, debug and V&V.">
+<meta name="theme-color" content="#04291c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b8a58'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f2bd45'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2304291c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Saira+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --deep:#04291c; --mask:#0a6b46; --bright:#0b8a58; --trace:#3fd395;
+  --gold:#f2bd45; --silk:#f5faf6; --ink:#0b2419; --muted:#47604f; --rule:#c9dacf; --red:#b3321f;
+  --display:"Saira Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --pad:max(5vw,20px);
+}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:17px/1.6 var(--body);color:var(--ink);background:var(--silk);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,54px)}
+h3{font-size:clamp(25px,2.8vw,34px)}
+p{margin:0 0 14px;max-width:64ch}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.silk :focus-visible{outline-color:var(--mask)}
+.wrap{max-width:1320px;margin:0 auto}
+section{padding:clamp(56px,8vw,112px) var(--pad)}
+.lede{font-size:19px;margin-top:14px;color:var(--muted)}
+.dark .lede{color:#b9d8c8}
+.dark{background:var(--deep);color:var(--silk)}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:12px 18px;z-index:20}
+.skip:focus{left:0}
+
+nav{position:sticky;top:0;z-index:10;background:var(--deep);color:var(--silk);padding:0 var(--pad);border-bottom:1px solid #17553d}
+nav .wrap{display:flex;align-items:center;gap:4px 26px;min-height:64px}
+nav b{font-family:var(--display);font-size:22px;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}
+nav a:hover{color:var(--gold)}
+nav a.li{background:var(--gold);color:var(--ink);font-weight:700;padding:8px 16px;border-radius:6px}
+nav a.li:hover{background:#ffd675;color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(20px,3vw,40px) clamp(28px,4vw,56px);background:radial-gradient(60% 75% at 72% 48%,#0c5a3d 0,var(--deep) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(16px,2vw,32px);align-items:center}
+h1{font-size:clamp(50px,6.4vw,92px);line-height:.94;letter-spacing:-.01em}
+.role{font-family:var(--display);font-weight:600;font-size:clamp(21px,2vw,27px);line-height:1.25;color:var(--gold);margin:20px 0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:7px;font-weight:700;text-decoration:none;border:2px solid var(--gold);color:var(--gold)}
+.btn:hover{background:#f2bd4522}
+.btn.fill{background:var(--gold);color:var(--ink)}
+.btn.fill:hover{background:#ffd675}
+#stage{position:relative;height:min(68vh,680px);min-height:440px}
+#board{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#board:active{cursor:grabbing}
+.pin{position:absolute;left:0;top:0;padding:8px 14px;border-radius:7px;border:0;background:var(--silk);color:var(--ink);font-family:var(--display);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;margin-top:-24px;box-shadow:0 6px 18px #0007}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24px;margin-left:-1px;background:var(--silk)}
+.pin.on{background:var(--gold)}.pin.on::after{background:var(--gold)}
+#stage.flat{height:auto;min-height:0}#stage.flat canvas{height:auto;border-radius:12px}
+#stage.flat .pin{transform:translate(-50%,-50%);margin:0}#stage.flat .pin::after{display:none}
+.hint{font-size:15px;color:#b9d8c8;text-align:center;margin:6px auto 0;max-width:none}
+
+/* facts */
+.facts{background:var(--gold);padding-block:clamp(28px,3.5vw,44px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,4vw,64px)}
+.facts p{margin:0;font-size:18px;line-height:1.4}
+.facts b{display:block;font-family:var(--display);font-size:clamp(27px,2.8vw,36px);line-height:1.1;margin-bottom:4px}
+
+/* projects */
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,72px);align-items:start;padding-top:clamp(48px,6vw,84px)}
+.case dl{margin:20px 0 0}
+.case dt{font-weight:700;color:var(--mask)}
+.case dd{margin:0 0 14px;max-width:56ch}
+.demo{background:var(--mask);color:var(--silk);border-radius:14px;padding:clamp(18px,2.6vw,34px)}
+.demo :focus-visible{outline-color:var(--gold)}
+.demo>p{margin:0}
+.note{font-size:15px;color:#cfe8db}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;background:var(--deep);padding:5px;margin-bottom:26px;border:0}
+.seg button{border:0;background:none;min-height:46px;border-radius:5px;font-weight:700;padding:6px 10px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.status{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.2;margin:24px 0 10px!important;min-height:2.4em;max-width:none}
+.status::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:#ff8a70;box-shadow:0 0 0 5px #ff8a7033}
+.status.ok::before{background:#8dffc4;box-shadow:0 0 0 5px #8dffc433}
+
+.chain{display:flex;align-items:center;min-height:150px}
+.node{flex:0 1 auto;background:var(--deep);border-radius:9px;padding:18px 14px;text-align:center;font-weight:700;line-height:1.25;width:150px}
+.node small{display:block;font-weight:400;font-size:14px;color:#b9d8c8;margin-top:4px}
+.node.ext{background:var(--gold);color:var(--ink);overflow:hidden;transition:width .45s,opacity .3s,padding .45s}
+.node.ext small{color:var(--ink)}
+.wire{flex:1 1 20px;height:5px;background:repeating-linear-gradient(90deg,var(--trace) 0 12px,transparent 12px 22px);animation:run .8s linear infinite}
+.fail .wire{background-image:repeating-linear-gradient(90deg,#ff8a70 0 12px,transparent 12px 22px);animation-duration:2.4s}
+.fail .ext{width:0;padding-inline:0;opacity:0;white-space:nowrap}
+.fail .w2{flex-grow:0;flex-basis:0}
+@keyframes run{to{background-position:22px 0}}
+
+.fit{position:relative;width:100%;aspect-ratio:14/12;touch-action:pan-y;container-type:inline-size}
+.env{position:absolute;left:14.286%;top:8.333%;width:71.43%;height:41.667%;background:var(--bright);border:3px solid var(--gold);border-radius:6px;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:10% 20%}
+.dim{position:absolute;left:0;top:8.333%;width:13%;height:41.667%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:clamp(15px,3.6cqw,24px);line-height:1;color:var(--gold);text-align:center;border-block:2px solid var(--gold)}
+.part{position:absolute;border:0;border-radius:5px;display:grid;place-items:center;padding:2px;text-align:center;font-weight:700;font-size:clamp(11px,2.5cqw,17px);line-height:1.1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:#14201b;color:#fff;box-shadow:inset 0 0 0 1px #ffffff40,0 4px 10px #0005;transition:left .15s,top .15s}
+.part.jack{background:linear-gradient(#e9eeee,#a9b4b3);color:var(--ink)}
+.part.sm{background:#c99a5b;color:var(--ink)}
+.part.drag{transition:none;cursor:grabbing;z-index:3;box-shadow:0 10px 24px #0008}
+.part.bad{outline:3px solid #ff8a70;outline-offset:-3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.small{border:2px solid var(--gold);background:none;color:var(--gold);border-radius:6px;min-height:44px;padding:0 16px;font-weight:700}
+.small:hover{background:#f2bd4522}
+
+.supply{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.supply h4{font-family:var(--display);font-size:21px;margin:0 0 10px}
+.sup{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:58px;margin-bottom:10px;padding:8px 14px;border-radius:8px;border:2px solid var(--trace);background:var(--deep);text-align:left;line-height:1.2}
+.sup b{color:var(--trace);font-size:15px}
+.sup.new{border-color:var(--gold)}.sup.new b{color:var(--gold)}
+.sup[aria-pressed=true]{border-color:#ff8a70;border-style:dashed}.sup[aria-pressed=true] span{text-decoration:line-through}.sup[aria-pressed=true] b{color:#ff9d87}
+.sup:disabled{border:2px dashed #5f9a80;background:none;color:#cfe8db;cursor:default}.sup:disabled b{color:#cfe8db}
+
+/* process */
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.steps li{position:relative;padding:44px 22px 0 0}
+.steps li::before{content:"";position:absolute;left:0;right:0;top:11px;height:5px;background:var(--trace)}
+.steps li:last-child::before{right:60%}
+.steps li::after{content:"";position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--deep);border:8px solid var(--gold)}
+.steps h3{font-size:25px;margin-bottom:8px}
+.steps p{font-size:16px;color:#cfe8db}
+.process{background:var(--mask);color:var(--silk)}
+.process .lede{color:#cfe8db}
+
+/* experience */
+.jobs{margin-top:36px;border-top:2px solid var(--ink)}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 28px;gap:4px 20px;align-items:center;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary strong{font-family:var(--display);font-size:clamp(21px,2.2vw,27px);line-height:1.15;display:block}
+summary span{color:var(--muted)}
+summary::after{content:"+";font:700 32px/1 var(--display);color:var(--mask);text-align:center}
+details[open] summary::after{content:"–"}
+summary:hover strong{color:var(--mask)}
+details ul{margin:0 0 26px;padding-left:20px;max-width:78ch}
+details li{margin-bottom:8px}details li::marker{color:var(--bright)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);margin-top:36px;align-items:start}
+.skills h3{font-size:21px;margin:22px 0 10px}.skills .grp:first-child h3{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid #2d7a5b;background:none;border-radius:6px;min-height:44px;padding:6px 14px}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+.proof{position:sticky;top:92px;background:var(--silk);color:var(--ink);border-radius:14px;padding:clamp(20px,2.4vw,32px);min-height:260px}
+.proof h3{font-size:30px;margin:0 0 14px}
+.proof p{margin-bottom:14px}.proof b{display:block;color:var(--mask)}
+.also{margin-top:26px;color:#b9d8c8}
+
+/* robotics */
+.robo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center}
+.arm{background:var(--deep);border-radius:14px;color:var(--silk);overflow:hidden}
+.arm svg{width:100%;touch-action:pan-y;cursor:crosshair}
+.arm p{margin:0;padding:0 22px 18px;max-width:none}
+.ph{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#dcebe2;aspect-ratio:3/2}
+.ph img{width:100%;height:100%;object-fit:cover}
+.about.nophoto{grid-template-columns:minmax(0,1fr)}
+
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:center}
+.about .ph{aspect-ratio:4/5}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;margin-top:26px}
+.creds h3{font-size:23px;margin-bottom:10px}
+.creds p{font-size:16px;margin-bottom:10px;line-height:1.45}
+.creds b{display:block}
+
+.contact{background:var(--gold);color:var(--ink)}
+.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px}
+.contact p{font-size:19px;margin:14px 0 0}
+.contact .btn{border-color:var(--ink);color:var(--ink)}.contact .btn.fill{background:var(--ink);color:var(--silk)}
+.contact .btn:hover{background:#0b241922}.contact .btn.fill:hover{background:var(--mask)}
+.contact :focus-visible{outline-color:var(--ink)}
+footer{background:var(--deep);color:#b9d8c8;padding:22px var(--pad);font-size:15px}
+
+@media(max-width:960px){
+  .hero .wrap,.case,.skills,.robo{grid-template-columns:minmax(0,1fr)}
+  #stage{height:clamp(320px,82vw,560px);min-height:0}
+  .steps{grid-template-columns:minmax(0,1fr);margin-top:36px}
+  .steps li{padding:0 0 28px 48px}
+  .steps li::before,.steps li:last-child::before{left:11px;right:auto;top:0;bottom:0;width:5px;height:auto}
+  .steps li:last-child::before{display:none}
+  .proof{position:static;min-height:0}
+  nav .wrap{flex-wrap:wrap;padding-top:8px}
+  nav a:not(.li){order:2;padding:6px 0 10px}
+  nav .wrap::after{content:"";order:1;width:100%}
+  html{scroll-padding-top:104px}
+  .grp .proof{margin-top:16px}
+}
+@media(max-width:620px){
+  .facts .wrap,.creds,.about{grid-template-columns:minmax(0,1fr)}
+  .about .ph{max-width:300px;width:100%}
+  .pin{font-size:15px;padding:7px 10px}
+  summary{grid-template-columns:minmax(0,1fr) 28px}
+  summary .when{grid-row:2;grid-column:1}
+  .chain{flex-direction:column;min-height:330px;justify-content:center}
+  .node{width:100%;max-width:240px;padding:14px}
+  .node.ext{max-height:90px;transition:max-height .45s,opacity .3s,padding .45s}
+  .fail .ext{width:100%;max-height:0;padding-block:0}
+  .wire{flex:0 0 38px;width:5px;background:repeating-linear-gradient(180deg,var(--trace) 0 10px,transparent 10px 19px);animation-name:runy}
+  .fail .wire{background-image:repeating-linear-gradient(180deg,#ff8a70 0 10px,transparent 10px 19px)}
+  .fail .w2{flex-basis:0}
+  .supply{gap:10px}.sup{padding:8px 10px;flex-direction:column;align-items:flex-start;gap:2px}
+}
+@keyframes runy{to{background-position:0 19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<nav aria-label="Main"><div class="wrap">
+  <b>Shefalika Asthana</b>
+  <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a>
+  <a class="li" href="https://www.linkedin.com/in/shefalika16" target="_blank" rel="noopener">LinkedIn</a>
+</div></nav>
+
+<main>
+<header class="hero dark" style="padding-inline:var(--pad)"><div class="wrap">
+  <div>
+    <h1>Shefalika Asthana</h1>
+    <p class="role">Senior Electrical Hardware Engineer: mixed-signal &amp; power PCB design, hardware bring-up, debug and V&amp;V</p>
+    <p>I take boards from schematic capture and 6–8 layer layout through bring-up, lab debug and certified release. 10+ years across industrial automation, automotive electronics and component engineering.</p>
+    <p>Knoxville, TN. Open to collaborating on research and short projects.</p>
+    <div class="btns">
+      <a class="btn fill" href="https://www.linkedin.com/in/shefalika16" target="_blank" rel="noopener">View LinkedIn</a>
+      <a class="btn" href="Shefalika_Asthana_Resume_Electrical_Engineer.pdf" download>Download resume</a>
+    </div>
+  </div>
+  <div>
+    <div id="stage">
+      <canvas id="board" role="img" aria-label="Illustrated 3D circuit board with an Ethernet jack, a CAN controller and a power section. Three links on the board open the matching projects."></canvas>
+      <a class="pin" data-g="2" href="#ethernet">15 mm Ethernet</a>
+      <a class="pin" data-g="1" href="#devicenet">DeviceNet recovery</a>
+      <a class="pin" data-g="3" href="#power">Dual-source power</a>
+    </div>
+    <p class="hint">Drag to turn the board. Select a part to open its project. Illustration, not a real product.</p>
+  </div>
+</div></header>
+
+<section class="facts" aria-label="Key facts"><div class="wrap">
+  <p><b>4 boards developed</b>Industrial-communication products, with a fifth in progress</p>
+  <p><b>2 certified first time</b>Redesigned products that passed on first submission, with no compliance-driven PCB respin</p>
+  <p><b>15 mm envelope</b>Holding a complete RJ45 Ethernet interface</p>
+</div></section>
+
+<section class="silk" id="work"><div class="wrap">
+  <h2>Selected projects</h2>
+  <p class="lede">Projects from my current role at Softing. Each has a simplified model you can try. They show the idea, not the actual product designs.</p>
+
+  <article class="case" id="devicenet">
+    <div>
+      <h3>Recovering a stalled DeviceNet scanner</h3>
+      <dl>
+        <dt>Problem</dt><dd>A DeviceNet scanner module had stalled because it was failing ODVA conformance.</dd>
+        <dt>What I did</dt><dd>I isolated the failures and tied them to internal and firmware constraints. Then I added an external CAN-controller stage to the hardware.</dd>
+        <dt>Result</dt><dd>The module achieved certification.</dd>
+      </dl>
+    </div>
+    <div class="demo" id="d1">
+      <div class="seg" role="group" aria-label="Design version"><button type="button" aria-pressed="true" data-v="0">Stalled design</button><button type="button" aria-pressed="false" data-v="1">Add CAN controller</button></div>
+      <div class="chain fail">
+        <div class="node">Scanner module<small>internal and firmware constraints</small></div><div class="wire"></div>
+        <div class="node ext" aria-hidden="true">CAN controller<small>external stage</small></div><div class="wire w2"></div>
+        <div class="node">DeviceNet<small>network</small></div>
+      </div>
+      <p class="status" aria-live="polite">Fails ODVA conformance</p>
+      <p class="note">Switch the controller in to see what changed.</p>
+    </div>
+  </article>
+
+  <article class="case" id="ethernet">
+    <div>
+      <h3>A complete Ethernet interface in 15&nbsp;mm</h3>
+      <dl>
+        <dt>Problem</dt><dd>A new Modbus TCP/IP platform had a severe mechanical constraint: a 15 mm board envelope.</dd>
+        <dt>What I did</dt><dd>I fit a complete RJ45 Ethernet interface inside it. In separate work, I re-laid an Ethernet PHY design to improve manufacturability, sourcing flexibility and implementation quality.</dd>
+        <dt>Result</dt><dd>The constraint was resolved with the full interface on the board.</dd>
+      </dl>
+    </div>
+    <div class="demo" id="d2">
+      <p>Drag all five parts onto the board. The jack has to sit at the left edge.</p>
+      <div class="fit" id="fit"><div class="dim">15<br>mm</div><div class="env"></div></div>
+      <p class="status" aria-live="polite">0 of 5 parts placed</p>
+      <div class="row"><button type="button" class="small" id="solve">Show a solution</button><button type="button" class="small" id="reset">Start again</button></div>
+      <p class="note" style="margin-top:14px">Keyboard: select a part and use the arrow keys. Shapes are illustrative and not to scale.</p>
+    </div>
+  </article>
+
+  <article class="case" id="power">
+    <div>
+      <h3>A power redesign that beat the inventory clock</h3>
+      <dl>
+        <dt>Problem</dt><dd>Two power parts were single-source, and inventory of the shipping revision was running down.</dd>
+        <dt>What I did</dt><dd>I redesigned the power circuitry so both parts could be dual-sourced. I also built memory and microprocessor variants for constrained supply.</dd>
+        <dt>Result</dt><dd>The redesign passed certification before inventory ran out, preventing a supply gap.</dd>
+      </dl>
+    </div>
+    <div class="demo" id="d3">
+      <div class="seg" role="group" aria-label="Design version"><button type="button" aria-pressed="true" data-v="0">Original design</button><button type="button" aria-pressed="false" data-v="1">Dual-source redesign</button></div>
+      <div class="supply">
+        <div><h4>Power part A</h4><button type="button" class="sup" data-p="0" data-s="0"></button><button type="button" class="sup new" data-p="0" data-s="1"></button></div>
+        <div><h4>Power part B</h4><button type="button" class="sup" data-p="1" data-s="0"></button><button type="button" class="sup new" data-p="1" data-s="1"></button></div>
+      </div>
+      <p class="status ok" aria-live="polite"></p>
+      <p class="note">Select a supplier to cut it off, then compare the two designs.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="process"><div class="wrap">
+  <h2>How a board gets from idea to approval</h2>
+  <p class="lede">I own this whole path for new and existing products on a 4-person hardware team.</p>
+  <ol class="steps">
+    <li><h3>Schematic</h3><p>Circuit design and BOM strategy, with sourcing and lifecycle risk checked early.</p></li>
+    <li><h3>Layout</h3><p>6–8 layer mixed-signal and power boards, built from reusable templates I created.</p></li>
+    <li><h3>Bring-up</h3><p>First prototypes, interface and EMC debug, guided by my bring-up checklists.</p></li>
+    <li><h3>V&amp;V</h3><p>Test planning and verification against what the product has to do.</p></li>
+    <li><h3>Certification</h3><p>Direct work with UL, ODVA, CE, FCC and ATEX/IECEx test labs through approval.</p></li>
+  </ol>
+</div></section>
+
+<section class="silk" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <details open><summary><div><strong>Sr. Electrical Hardware Engineer</strong><span>Softing Inc. (USA) / Online Development Inc., Knoxville, TN</span></div><span class="when">Dec 2022 – present</span></summary>
+      <ul><li>Own end-to-end hardware for industrial-communication products: schematics, layout, BOM, bring-up, V&amp;V, compliance release and documentation.</li>
+      <li>Developed 4 boards, with a fifth in progress, and coordinate directly with certification labs.</li>
+      <li>Redesigned two products that passed certification on first submission.</li>
+      <li>Built and own a JIRA-based process that tracks the company's entire parts database for end-of-life, change-notice and obsolescence risk.</li>
+      <li>Created schematic and layout templates, library improvements and bring-up checklists that sped up team ramp-up.</li></ul></details>
+    <details><summary><div><strong>Controls Engineer</strong><span>LHP Engineering Solutions, Columbus, IN / Pontiac, MI</span></div><span class="when">Mar 2021 – Sep 2022</span></summary>
+      <ul><li>Performed quantitative FMEDA/FMEA in Medini for a motorcycle OEM: FIT rates, hardware safety metrics and safety reports.</li>
+      <li>Built bench setups for ECU testing and investigated CAN/J1939 behavior with automated verification systems.</li>
+      <li>Developed inverter test cases in JAZZ/MATLAB and contributed to software requirements for a power-electronics program.</li>
+      <li>Evaluated ToF, LiDAR and radar sensors for an R&amp;D program, including LabVIEW-based motor control.</li>
+      <li>Recreated circuits in Altium for analysis, simulation and design review.</li></ul></details>
+    <details><summary><div><strong>Graduate Assistant, Robotics</strong><span>University of Bridgeport, Bridgeport, CT</span></div><span class="when">Aug 2019 – Dec 2020</span></summary>
+      <ul><li>Supported Introduction to Robotics coursework, student projects and lab troubleshooting.</li></ul></details>
+    <details><summary><div><strong>Technical Support / Component Engineer</strong><span>RS Components &amp; Controls (I) Ltd., Noida, India</span></div><span class="when">Jan 2018 – Aug 2018</span></summary>
+      <ul><li>Helped design engineers select components for fit, availability, lifecycle status and supply continuity.</li><li>Managed EOL, LTB, PCN, RoHS and COTS documentation, and approved-manufacturer records.</li></ul></details>
+    <details><summary><div><strong>Materials Engineer</strong><span>Agilent Technologies, Gurgaon, India</span></div><span class="when">Jul 2015 – Jul 2017</span></summary>
+      <ul><li>Managed component data and lifecycle support for global product designs, working with R&amp;D, operations, buyers and suppliers.</li><li>Assessed obsolescence risk, scrubbed BOMs, found alternate parts and checked solderability, termination finish and JEDEC factors.</li></ul></details>
+    <details><summary><div><strong>Data Analyst</strong><span>GlobalLogic, India</span></div><span class="when">May 2014 – Jul 2015</span></summary>
+      <ul><li>Collected, cleaned and analyzed operational data for management and customer reporting.</li></ul></details>
+  </div>
+</div></section>
+
+<section class="dark" id="skills"><div class="wrap">
+  <h2>Skills, with the work behind them</h2>
+  <p class="lede">Select a skill to see where I've used it.</p>
+  <div class="skills"><div id="groups"></div><div class="proof" id="proof" aria-live="polite"></div></div>
+  <p class="also">Also on my resume: RS-485, SPI, I2C, USB, EtherNet/IP, OrCAD and PADS.</p>
+</div></section>
+
+<section class="silk" id="robotics"><div class="wrap">
+  <div class="robo">
+    <div>
+      <h2>Robotics and leadership</h2>
+      <p class="lede">I published “Amaranthine: Humanoid Robot Kinematics”, and supported robotics students with coursework, projects and lab troubleshooting.</p>
+      <p>From December 2018 to December 2020 I served as President, Co-Chair and Secretary across the University of Bridgeport Robotics Club and IEEE Branch. I organized technical workshops, student projects, robotics events and professional-development programs.</p>
+    </div>
+    <div class="arm">
+      <svg id="arm" viewBox="0 0 560 380" role="img" aria-label="Two-joint robot arm that reaches toward your pointer">
+        <circle cx="280" cy="330" r="236" fill="#0a4a32"/><rect y="330" width="560" height="50" fill="#04291c"/>
+        <path id="trail" fill="none" stroke="#3fd395" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <rect x="235" y="318" width="90" height="26" rx="6" fill="#f2bd45"/>
+        <g stroke-linecap="round"><line id="l1" stroke="#f5faf6" stroke-width="30"/><line id="l2" stroke="#f5faf6" stroke-width="22"/></g>
+        <circle cx="280" cy="318" r="22" fill="#f2bd45"/><circle cx="280" cy="318" r="8" fill="#04291c"/>
+        <circle id="j" r="18" fill="#f2bd45"/><circle id="j2" r="7" fill="#04291c"/>
+        <g id="grip" fill="none" stroke="#f2bd45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0 L10 -15 L30 -15 M0 0 L10 15 L30 15"/></g>
+      </svg>
+      <p>Move over the arm and it works out the joint angles to reach you. It's a simple two-joint demo, not a model from the paper.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="silk" id="about" style="padding-top:0"><div class="wrap about">
+  <figure class="ph"><img src="images/headshot.jpg" alt="Shefalika Asthana"></figure>
+  <div>
+    <h2>About me</h2>
+    <p class="lede">My hardware career began in component data and lifecycle work, moved through automotive functional safety, and now own complete board development.</p>
+    <p>That path shapes how I design. I think about whether a part will still be available, how a circuit can fail, and what a test lab will ask, while the schematic is still easy to change.</p>
+    <div class="creds">
+      <div><h3>Education</h3>
+        <p><b>Executive Master's, Project Management</b>University of the Cumberlands, 2025</p>
+        <p><b>M.S., Electrical and Electronics Engineering</b>University of Bridgeport, 2020</p>
+        <p><b>B.Tech., Electrical and Electronics Engineering</b>Noida Institute of Engineering &amp; Technology, 2013</p></div>
+      <div><h3>Certifications and languages</h3>
+        <p><b>Automotive Functional Safety Control Systems using ISO 26262</b>IEEE, fundamentals</p>
+        <p><b>Altium Designer Essentials</b></p>
+        <p><b>Languages</b>English and Hindi</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div><h2>Have a project in mind?</h2><p>I'm open to collaborating on research and short projects.</p></div>
+  <div class="btns" style="margin:0"><a class="btn fill" href="https://www.linkedin.com/in/shefalika16" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn" href="Shefalika_Asthana_Resume_Electrical_Engineer.pdf" download>Download resume</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Shefalika Asthana, Knoxville, TN</div></footer>
+
+<script>
+/* Interactive 3D circuit board for the hero. Plain WebGL2, no libraries.
+   If WebGL2 isn't available, a flat top view is drawn instead. */
+(() => {
+  const stage = document.getElementById('stage');
+  const canvas = document.getElementById('board');
+  const pins = [...stage.querySelectorAll('.pin')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- parts: x/z = centre, w/d/h = size, g = project group ---------- */
+  const W = 100, D = 66, S = 20;
+  const CHIP = [.085, .095, .105], METAL = [.8, .82, .84], GOLD = [.95, .72, .28], TAN = [.72, .56, .38], PLASTIC = [.13, .14, .15];
+  const CAN = 1, ETH = 2, PWR = 3;
+  const verts = [], solids = [];
+  const vert = (p, n, m) => verts.push(...p, ...n, ...m.c, m.metal || 0, m.gloss ?? .6, m.g || 0);
+  const quad = (a, b, c, d, n, m) => [a, b, c, a, c, d].forEach(p => vert(p, n, m));
+
+  function box(o) {
+    const { x, z, w, d, h, y = 0, b = .25 } = o;
+    const x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, y1 = y + h - b, y2 = y + h, k = Math.SQRT1_2;
+    const X0 = x0 + b, X1 = x1 - b, Z0 = z0 + b, Z1 = z1 - b;
+    quad([X0, y2, Z0], [X1, y2, Z0], [X1, y2, Z1], [X0, y2, Z1], [0, 1, 0], o);
+    quad([x0, y, z1], [x1, y, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1], o);
+    quad([x0, y, z0], [x1, y, z0], [x1, y1, z0], [x0, y1, z0], [0, 0, -1], o);
+    quad([x0, y, z0], [x0, y, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0], o);
+    quad([x1, y, z0], [x1, y, z1], [x1, y1, z1], [x1, y1, z0], [1, 0, 0], o);
+    if (b) {
+      quad([x0, y1, z1], [x1, y1, z1], [X1, y2, Z1], [X0, y2, Z1], [0, k, k], o);
+      quad([x0, y1, z0], [x1, y1, z0], [X1, y2, Z0], [X0, y2, Z0], [0, k, -k], o);
+      quad([x0, y1, z0], [x0, y1, z1], [X0, y2, Z1], [X0, y2, Z0], [-k, k, 0], o);
+      quad([x1, y1, z0], [x1, y1, z1], [X1, y2, Z1], [X1, y2, Z0], [k, k, 0], o);
+    }
+    if (o.solid) solids.push({ x0, x1, z0, z1, y0: y, y1: y2, g: o.g || 0, h: y2 });
+  }
+
+  function cyl(o) {
+    const { x, z, r, h, y = 0, b = .4 } = o, n = 40, k = Math.SQRT1_2;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * 6.28319, e = (i + 1) / n * 6.28319, c = Math.cos(a), s = Math.sin(a), C = Math.cos(e), T = Math.sin(e);
+      const at = (q, u, v, yy) => [x + u * q, yy, z + v * q];
+      const A = [c, 0, s], B = [C, 0, T], A2 = [c * k, k, s * k], B2 = [C * k, k, T * k], U = [0, 1, 0];
+      [[at(r, c, s, y), A], [at(r, C, T, y), B], [at(r, C, T, y + h - b), B], [at(r, c, s, y), A], [at(r, C, T, y + h - b), B], [at(r, c, s, y + h - b), A],
+       [at(r, c, s, y + h - b), A2], [at(r, C, T, y + h - b), B2], [at(r - b, C, T, y + h), B2], [at(r, c, s, y + h - b), A2], [at(r - b, C, T, y + h), B2], [at(r - b, c, s, y + h), A2],
+       [[x, y + h, z], U], [at(r - b, c, s, y + h), U], [at(r - b, C, T, y + h), U]].forEach(q => vert(q[0], q[1], o));
+    }
+    if (o.solid) solids.push({ x0: x - r, x1: x + r, z0: z - r, z1: z + r, y0: y, y1: y + h, g: o.g || 0, h: y + h, round: r });
+  }
+
+  const pads = [];
+  const legs = (x, z, w, d, n, pitch, sides, g) => {
+    for (let i = 0; i < n; i++) {
+      const o = (i - (n - 1) / 2) * pitch;
+      if (sides.includes('z')) for (const s of [-1, 1]) {
+        box({ x: x + o, z: z + s * (d / 2 + .65), w: pitch * .48, d: 1.5, h: .55, b: .1, c: METAL, metal: 1, gloss: 1, g });
+        pads.push([x + o, z + s * (d / 2 + 1), pitch * .62, 2]);
+      }
+      if (sides.includes('x')) for (const s of [-1, 1]) {
+        box({ x: x + s * (w / 2 + .65), z: z + o, w: 1.5, d: pitch * .48, h: .55, b: .1, c: METAL, metal: 1, gloss: 1, g });
+        pads.push([x + s * (w / 2 + 1), z + o, 2, pitch * .62]);
+      }
+    }
+  };
+
+  // Ethernet: jack, magnetics, PHY
+  box({ x: -30, z: 24.5, w: 16, d: 21, h: 13.5, b: .5, c: METAL, metal: 1, gloss: 1, g: ETH, solid: 1 });
+  box({ x: -30, z: 35.02, w: 11.6, d: .1, h: 7.2, y: 2.2, b: 0, c: [.02, .025, .03], gloss: .2, g: ETH });
+  box({ x: -30, z: 35.02, w: 5.6, d: .1, h: 1.6, y: .7, b: 0, c: [.02, .025, .03], gloss: .2, g: ETH });
+  for (let i = 0; i < 8; i++) box({ x: -33.6 + i * 1.03, z: 35.1, w: .42, d: .1, h: 2.6, y: 6.6, b: 0, c: GOLD, metal: 1, gloss: 1.2, g: ETH });
+  box({ x: -35.4, z: 35.1, w: 2.6, d: .1, h: 1.5, y: 10.8, b: 0, c: [.3, 1, .45], gloss: 0, g: ETH });
+  box({ x: -24.6, z: 35.1, w: 2.6, d: .1, h: 1.5, y: 10.8, b: 0, c: [1, .75, .2], gloss: 0, g: ETH });
+  box({ x: -30, z: 5, w: 13, d: 8, h: 5, c: CHIP, g: ETH, solid: 1 }); legs(-30, 5, 13, 8, 8, 1.5, 'z', ETH);
+  box({ x: -30, z: -10, w: 9, d: 9, h: 1.4, c: CHIP, g: ETH, solid: 1 }); legs(-30, -10, 9, 9, 8, 1, 'xz', ETH);
+
+  // Microcontroller and crystal
+  box({ x: -2, z: -3, w: 19, d: 19, h: 2, c: CHIP, solid: 1 }); legs(-2, -3, 19, 19, 16, 1.08, 'xz', 0);
+  box({ x: -2, z: 13.5, w: 9, d: 3.6, h: 2.8, b: .7, c: METAL, metal: 1, gloss: 1, solid: 1 });
+
+  // DeviceNet: external CAN controller, transceiver, five-way terminal block
+  box({ x: 25, z: -3, w: 12, d: 8, h: 2.6, c: CHIP, g: CAN, solid: 1 }); legs(25, -3, 12, 8, 9, 1.27, 'z', CAN);
+  box({ x: 25, z: 10.5, w: 6.5, d: 5, h: 2, c: CHIP, g: CAN, solid: 1 }); legs(25, 10.5, 6.5, 5, 4, 1.5, 'z', CAN);
+  box({ x: 26, z: 27.5, w: 27, d: 12, h: 11, b: .5, c: PLASTIC, gloss: .5, g: CAN, solid: 1 });
+  for (let i = 0; i < 5; i++) {
+    cyl({ x: 15.8 + i * 5.1, z: 26, r: 1.75, h: .5, y: 10.8, b: .15, c: METAL, metal: 1, gloss: 1, g: CAN });
+    box({ x: 15.8 + i * 5.1, z: 26, w: 2.8, d: .45, h: .06, y: 11.3, b: 0, c: [.05, .05, .05], gloss: 0, g: CAN });
+    box({ x: 15.8 + i * 5.1, z: 33.5, w: 3.4, d: .1, h: 4, y: 2.4, b: 0, c: [.02, .02, .02], gloss: 0, g: CAN });
+  }
+
+  // Power: capacitors, regulator, inductor
+  for (const x of [9, 41]) {
+    cyl({ x, z: -22, r: 4, h: 9.5, b: .5, c: METAL, metal: 1, gloss: .9, g: PWR, solid: 1 });
+    box({ x, z: -22, w: 9, d: 9, h: 1, b: .2, c: PLASTIC, g: PWR });
+  }
+  box({ x: 18.5, z: -22, w: 5.5, d: 5.5, h: 1.4, c: CHIP, g: PWR, solid: 1 }); legs(18.5, -22, 5.5, 5.5, 5, .95, 'x', PWR);
+  box({ x: 29.5, z: -22, w: 12, d: 12, h: 6.5, b: 1, c: [.24, .25, .27], gloss: .7, g: PWR, solid: 1 });
+
+  // Debug header
+  box({ x: -30, z: -26, w: 15, d: 5.4, h: 2.4, b: .2, c: PLASTIC, solid: 1 });
+  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) box({ x: -36.4 + i * 2.55, z: -26 + s * 1.3, w: .65, d: .65, h: 8, b: .15, c: GOLD, metal: 1, gloss: 1.1 });
+
+  // Small passives: [x, z, rotated, group]
+  [[-39, -8, 1, 2], [-39, -12, 1, 2], [-21, -8, 1, 2], [-21, -12, 1, 2], [-33, -1.5, 0, 2], [-27, -1.5, 0, 2],
+   [-9, 13.5, 1, 0], [5, 13.5, 1, 0], [-12, -17, 0, 0], [-7, -17, 0, 0], [-2, -17, 0, 0], [11.5, -8, 1, 0], [11.5, -3, 1, 0], [11.5, 2, 1, 0],
+   [-15.5, -3, 1, 0], [-15.5, 2, 1, 0], [34, -4, 1, 1], [34, -.5, 1, 1], [18, 10.5, 1, 1], [32, 9, 1, 1], [32, 12.5, 1, 1],
+   [18.5, -16.5, 0, 3], [29.5, -13, 0, 3], [24, -13, 0, 3], [40, -14, 0, 3], [43, 4, 1, 0], [43, 8, 1, 0], [-44, 6, 1, 0], [-44, 10, 1, 0]
+  ].forEach(([x, z, r, g], i) => {
+    const res = i % 3 === 1, L = 2.6, w = r ? 1.4 : L, d = r ? L : 1.4;
+    box({ x, z, w: r ? w : L * .55, d: r ? L * .55 : d, h: res ? .7 : 1.2, b: .1, c: res ? CHIP : TAN, g });
+    for (const s of [-1, 1]) {
+      const px = x + (r ? 0 : s * L * .38), pz = z + (r ? s * L * .38 : 0);
+      box({ x: px, z: pz, w: r ? w : L * .24, d: r ? L * .24 : d, h: res ? .75 : 1.25, b: .1, c: METAL, metal: 1, gloss: .9, g });
+      pads.push([x + (r ? 0 : s * 1.35), z + (r ? s * 1.35 : 0), r ? 1.8 : 1.3, r ? 1.3 : 1.8]);
+    }
+    solids.push({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, y0: 0, y1: 1.2, g, h: 1.2 });
+  });
+
+  /* ---------- board artwork ---------- */
+  const make = () => { const c = document.createElement('canvas'); c.width = W * S; c.height = D * S; return c; };
+  const art = make(), mask = make();           // mask: red = bare metal on the board, green = chip lettering
+  function paint() {
+    const a = art.getContext('2d'), m = mask.getContext('2d'), X = x => (x + W / 2) * S, Z = z => (z + D / 2) * S;
+    a.fillStyle = '#0b8a58'; a.fillRect(0, 0, art.width, art.height);
+    m.fillStyle = '#000'; m.fillRect(0, 0, art.width, art.height); m.globalCompositeOperation = 'lighter';
+    a.fillStyle = '#097a4d';
+    [[8, -31, 36, 19], [-47, -31, 8, 40], [14, 16, 32, 4]].forEach(r => a.fillRect(X(r[0]), Z(r[1]), r[2] * S, r[3] * S));
+
+    const line = (pts, w, off = 0) => {
+      a.beginPath();
+      pts.forEach((p, i) => {
+        const u = pts[i - 1] || p, v = pts[i + 1] || p, dir = (s, t) => { const l = Math.hypot(t[0] - s[0], t[1] - s[1]) || 1; return [(t[0] - s[0]) / l, (t[1] - s[1]) / l]; };
+        const d1 = i ? dir(u, p) : dir(p, v), d2 = i < pts.length - 1 ? dir(p, v) : d1;
+        let nx = -(d1[1] + d2[1]), ny = d1[0] + d2[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+        const k = off / Math.max(.3, nx * -d1[1] + ny * d1[0]);
+        a[i ? 'lineTo' : 'moveTo'](X(p[0] + nx * k), Z(p[1] + ny * k));
+      });
+      a.lineWidth = w * S; a.stroke();
+    };
+    const bus = (pts, n, pitch, w) => { for (let i = 0; i < n; i++) line(pts, w, (i - (n - 1) / 2) * pitch); };
+    a.strokeStyle = '#2fbd80'; a.lineJoin = 'round'; a.lineCap = 'round';
+    bus([[-30, 14], [-30, 0]], 8, 1.5, .4);
+    bus([[-30, 0], [-30, -5]], 6, 1, .35);
+    bus([[-25, -10], [-19, -10], [-14, -5], [-11, -5]], 7, 1, .35);
+    bus([[8, -3], [14, -3], [16.5, -5.5], [16.5, -8.5], [25, -8.5]], 5, .9, .35);
+    bus([[25, 2], [25, 7]], 4, 1.5, .4);
+    bus([[25, 13], [25, 22]], 4, 1.8, .55);
+    bus([[-30, -23], [-22, -23], [-12, -13.5], [-6, -13.5]], 5, .9, .32);
+    bus([[-2, 7], [-2, 12]], 2, 3, .4);
+    bus([[-11, 3], [-17, 3], [-20, 6], [-20, 29], [-17, 31.5], [8, 31.5]], 3, .9, .3);
+    bus([[8, 2], [13, 2], [17, 6], [17, 15], [38, 15], [44, 9], [44, -8]], 3, .9, .3);
+    bus([[9, -22], [41, -22]], 1, 1, 3.4);
+    bus([[2, -13], [2, -17], [7, -22]], 1, 1, 1.6);
+
+    const metal = (draw) => { a.fillStyle = '#e9b949'; draw(a); m.fillStyle = '#f00'; draw(m); };
+    pads.forEach(p => metal(c => c.fillRect(X(p[0] - p[2] / 2), Z(p[1] - p[3] / 2), p[2] * S, p[3] * S)));
+    const ring = (x, z, r, hole) => {
+      metal(c => { c.beginPath(); c.arc(X(x), Z(z), r * S, 0, 7); c.fill(); });
+      a.fillStyle = '#04150e'; m.globalCompositeOperation = 'source-over'; m.fillStyle = '#000';
+      [a, m].forEach(c => { c.beginPath(); c.arc(X(x), Z(z), hole * S, 0, 7); c.fill(); }); m.globalCompositeOperation = 'lighter';
+    };
+    [[-45.5, -28.5], [45.5, -28.5], [-45.5, 28.5], [45.5, 28.5]].forEach(p => ring(p[0], p[1], 3.1, 1.7));
+    for (let i = 0; i < 46; i++) { const x = -46 + (i * 37 % 93), z = -30 + (i * 23 % 61); if (!(z > 16 && Math.abs(x + 4) < 16) && !solids.some(s => x > s.x0 - 2 && x < s.x1 + 2 && z > s.z0 - 2 && z < s.z1 + 2)) ring(x, z, .62, .28); }
+    for (let i = 0; i < 6; i++) metal(c => { c.beginPath(); c.arc(X(-13 + i * 3.6), Z(20), .95 * S, 0, 7); c.fill(); });
+
+    // silkscreen
+    const font = (n, w = 700) => `${w} ${n * S}px "Saira Semi Condensed","Arial Narrow",Arial,sans-serif`;
+    a.strokeStyle = a.fillStyle = '#f7fbf5'; a.lineWidth = .22 * S;
+    solids.filter(s => s.h > 1.3).forEach(s => a.strokeRect(X(s.x0 - 1.9), Z(s.z0 - 1.9), (s.x1 - s.x0 + 3.8) * S, (s.z1 - s.z0 + 3.8) * S));
+    a.textAlign = 'center'; a.font = font(3.6); a.fillText('S. ASTHANA', X(-4), Z(27.3));
+    a.font = font(1.7, 600);
+    [['J1', -40.5, 16], ['T1', -40.5, 6], ['U2', -37, -16], ['J3', -40, -25], ['Y1', -2, 17.6], ['U3', 35.5, -8.5], ['U4', 31.5, 6.5], ['J2', 43, 25], ['L1', 29.5, -29.4], ['U5', 18.5, -26.6]].forEach(t => a.fillText(t[0], X(t[1]), Z(t[2])));
+
+    // soft shadows, baked for the fixed light
+    solids.forEach(s => {
+      a.save(); a.shadowColor = 'rgba(0,22,13,.62)'; a.shadowBlur = (6 + s.h * 3.2); a.shadowOffsetX = 5000 + s.h * S * .3; a.shadowOffsetY = s.h * S * .26; a.fillStyle = '#000';
+      a.beginPath(); s.round ? a.arc(X((s.x0 + s.x1) / 2) - 5000, Z((s.z0 + s.z1) / 2), s.round * S, 0, 7) : a.rect(X(s.x0) - 5000, Z(s.z0), (s.x1 - s.x0) * S, (s.z1 - s.z0) * S);
+      a.fill(); a.restore();
+    });
+
+    // lettering on chip tops
+    m.fillStyle = '#0f0'; m.textAlign = 'center'; m.textBaseline = 'middle';
+    [['MCU', -2, -3, 4.4], ['CAN', 25, -3, 3.6], ['PHY', -30, -10, 3], ['LAN', -30, 5, 3.4], ['4R7', 29.5, -22, 4]].forEach(t => { m.font = font(t[3], 600); m.fillText(t[0], X(t[1]), Z(t[2])); });
+    [[-10, -11], [20, -5.8], [-33.4, -13.4]].forEach(p => { m.beginPath(); m.arc(X(p[0]), Z(p[1]), .5 * S, 0, 7); m.fill(); });
+  }
+
+  /* ---------- flat fallback ---------- */
+  function flat(target) {
+    target.width = art.width; target.height = art.height; stage.classList.add('flat');
+    document.querySelector('.hint').textContent = 'Select a label to open its project. Illustration, not a real product.';
+    const c = target.getContext('2d'); c.drawImage(art, 0, 0);
+    solids.forEach(s => { c.fillStyle = s.round || (s.x0 < -37 && s.z1 > 30) ? '#c5cbcc' : '#1b2022'; c.fillRect((s.x0 + 50) * S, (s.z0 + 33) * S, (s.x1 - s.x0) * S, (s.z1 - s.z0) * S); });
+    const at = { 1: [75, 45], 2: [20, 70], 3: [77, 17] };
+    pins.forEach(p => { const q = at[p.dataset.g]; p.style.left = q[0] + '%'; p.style.top = q[1] + '%'; });
+  }
+
+  /* ---------- WebGL ---------- */
+  let gl, prog, U, vao, bvao, count, bcount;
+  const VS = `#version 300 es
+  layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 c;layout(location=3) in vec3 k;
+  uniform mat4 M;out vec3 P,N,C,K;void main(){P=p;N=n;C=c;K=k;gl_Position=M*vec4(p,1.);}`;
+  const FS = `#version 300 es
+  precision highp float;in vec3 P,N,C,K;uniform vec3 E;uniform float H[4];uniform bool B;uniform sampler2D A,T;out vec4 o;
+  vec3 env(vec3 r){vec3 c=mix(vec3(.015,.05,.035),vec3(.36,.5,.44),smoothstep(-.2,1.,r.y));
+    c+=vec3(1.,.95,.84)*2.4*smoothstep(.84,.95,dot(r,normalize(vec3(-.45,.8,-.5))));
+    c+=vec3(.75,.95,1.)*.9*smoothstep(.88,.97,dot(r,normalize(vec3(.75,.4,.45))));return c;}
+  void main(){
+    vec3 n=normalize(N),v=normalize(E-P),r=reflect(-v,n),alb=pow(C,vec3(2.2));float metal=K.x,gloss=K.y;
+    vec2 uv=vec2((P.x+50.)/100.,(P.z+33.)/66.);
+    if(B){alb=pow(texture(A,uv).rgb,vec3(2.2));metal=texture(T,uv).r;gloss=mix(.75,1.1,metal);}
+    else if(n.y>.95&&metal<.5)alb=mix(alb,vec3(.72,.78,.76),texture(T,uv).g*.9);
+    float d=max(dot(n,normalize(vec3(-.5,1.,-.42))),0.),f=pow(1.-max(dot(n,v),0.),5.);
+    vec3 amb=mix(vec3(.2,.27,.23),vec3(.58,.63,.6),n.y*.5+.5);
+    vec3 col=alb*(amb+d*vec3(1.15,1.08,.96))*(1.-metal*.72);
+    vec3 f0=mix(vec3(.045),alb,metal);
+    col+=env(r)*(f0+(1.-f0)*f*.5)*gloss;
+    int g=int(K.z+.5);if(!B&&g>0)col+=vec3(1.,.66,.16)*H[g]*(.16+.5*pow(1.-max(dot(n,v),0.),2.));
+    col=col/(1.+col*.22);o=vec4(pow(col,vec3(1./2.2)),1.);}`;
+
+  function init() {
+    gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
+    if (!gl) return false;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); return x; };
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog); U = Object.fromEntries(['M', 'E', 'H', 'B', 'A', 'T'].map(n => [n, gl.getUniformLocation(prog, n)]));
+    const buf = data => {
+      const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+      for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 48, i * 12); } return v;
+    };
+    // rounded board: edge goes in with the parts, the top is drawn separately with artwork
+    const rim = [], R = 3;
+    [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].forEach(([sx, sz, q]) => { for (let i = 0; i <= 8; i++) { const t = (q + i / 8) * Math.PI / 2; rim.push([sx * (W / 2 - R) + Math.cos(t) * R, sz * (D / 2 - R) + Math.sin(t) * R, Math.cos(t), Math.sin(t)]); } });
+    const top = [], edge = { c: [.83, .74, .47], gloss: .5 }, under = { c: [.03, .32, .2] };
+    rim.forEach((p, i) => {
+      const q = rim[(i + 1) % rim.length], n = [p[2], 0, p[3]], e = [q[2], 0, q[3]], y = -2.2;
+      [[[p[0], 0, p[1]], n], [[q[0], 0, q[1]], e], [[q[0], y, q[1]], e], [[p[0], 0, p[1]], n], [[q[0], y, q[1]], e], [[p[0], y, p[1]], n]].forEach(v => vert(v[0], v[1], edge));
+      [[0, y, 0], [p[0], y, p[1]], [q[0], y, q[1]]].forEach(v => vert(v, [0, -1, 0], under));
+      [[0, 0, 0], [p[0], 0, p[1]], [q[0], 0, q[1]]].forEach(v => top.push(...v, 0, 1, 0, 0, 0, 0, 0, 0, 0));
+    });
+    vao = buf(verts); count = verts.length / 12; bvao = buf(top); bcount = top.length / 12;
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    [art, mask].forEach((c, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    });
+    gl.uniform1i(U.A, 0); gl.uniform1i(U.T, 1); gl.enable(gl.DEPTH_TEST);
+    return true;
+  }
+
+  const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+  const BASE = { yaw: -.42, pitch: .86 }, F = Math.tan(.26);
+  let yaw = still ? BASE.yaw : -1.25, pitch = still ? BASE.pitch : .5, tYaw = BASE.yaw, tPitch = BASE.pitch;
+  let hot = 0, last = 0, heat = [0, 0, 0, 0], drag = null, seen = true, raf = 0, cam, touched = false;
+
+  function frame(t) {
+    raf = 0;
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!w || !h) return;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    const sway = still || touched ? 0 : Math.sin(t / 2600) * .13, dt = Math.min(.25, last ? (t - last) / 1000 : .016), rate = k => still ? 1 : 1 - Math.exp(-dt * k), ease = rate(drag ? 24 : 3.4); last = t;
+    yaw += (tYaw + sway - yaw) * ease; pitch += (tPitch - pitch) * ease;
+    heat = heat.map((v, i) => v + ((i && i === hot ? 1 : 0) - v) * rate(9));
+    const asp = w / h, dist = Math.max(62 / (F * asp), 51 / F), at = [0, 2, 1];
+    const eye = [at[0] + dist * Math.sin(yaw) * Math.cos(pitch), at[1] + dist * Math.sin(pitch), at[2] + dist * Math.cos(yaw) * Math.cos(pitch)];
+    const f = unit(sub(at, eye)), r = unit(cross(f, [0, 1, 0])), u = cross(r, f), n = 20, fr = 900;
+    const px = 1 / (F * asp), py = 1 / F, a = (fr + n) / (n - fr), b = 2 * fr * n / (n - fr);
+    const M = [0, 1, 2].flatMap(i => [r[i] * px, u[i] * py, -f[i] * a, f[i]]).concat([-dot(r, eye) * px, -dot(u, eye) * py, dot(f, eye) * a + b, -dot(f, eye)]);
+    cam = { eye, f, r, u, asp };
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(U.M, false, M); gl.uniform3fv(U.E, eye); gl.uniform1fv(U.H, heat);
+    gl.uniform1i(U.B, 1); gl.bindVertexArray(bvao); gl.drawArrays(gl.TRIANGLES, 0, bcount);
+    gl.uniform1i(U.B, 0); gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLES, 0, count);
+    const anchor = { 1: [25, 4, -3], 2: [-30, 14.5, 24], 3: [29.5, 8, -22] };
+    pins.forEach(p => {
+      const v = sub(anchor[p.dataset.g], eye), z = dot(v, f);
+      p.style.transform = `translate(-50%,-100%) translate(${((dot(v, r) / (z * F * asp)) * .5 + .5) * w}px,${(.5 - (dot(v, u) / (z * F)) * .5) * h}px)`;
+    });
+    const moving = Math.abs(tYaw - yaw) + Math.abs(tPitch - pitch) > .002 || heat.some((v, i) => Math.abs(v - (i && i === hot ? 1 : 0)) > .01);
+    if (seen && (drag || moving || (!still && !touched))) kick();
+  }
+  const kick = () => { if (!raf && gl) raf = requestAnimationFrame(frame); };
+  document.addEventListener('visibilitychange', () => { last = 0; });
+
+  function pick(e) {
+    if (!cam) return 0;
+    const b = canvas.getBoundingClientRect(), nx = ((e.clientX - b.left) / b.width * 2 - 1) * F * cam.asp, ny = (1 - (e.clientY - b.top) / b.height * 2) * F;
+    const d = cam.f.map((v, i) => v + cam.r[i] * nx + cam.u[i] * ny); let best = 1e9, g = 0;
+    solids.forEach(s => {
+      let lo = 0, hi = 1e9; [[s.x0, s.x1], [s.y0, s.y1], [s.z0, s.z1]].forEach(([p, q], i) => { const m = (p - cam.eye[i]) / d[i], n = (q - cam.eye[i]) / d[i]; lo = Math.max(lo, Math.min(m, n)); hi = Math.min(hi, Math.max(m, n)); });
+      if (lo < hi && lo < best) { best = lo; g = s.g; }
+    });
+    return g;
+  }
+  const setHot = g => { if (g === hot) return; hot = g; canvas.style.cursor = g ? 'pointer' : 'grab'; pins.forEach(p => p.classList.toggle('on', +p.dataset.g === g)); kick(); };
+  const open = g => { const p = pins.find(q => +q.dataset.g === g); if (p) p.click(); };
+
+  function bind() {
+    canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: tYaw, pitch: tPitch, moved: 0, g: pick(e) }; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      if (!drag) { setHot(pick(e)); return; }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+      if (drag.moved > 5) { touched = true; tYaw = Math.max(-.9, Math.min(.9, drag.yaw - dx * .007)); tPitch = Math.max(.4, Math.min(1.2, drag.pitch + dy * .006)); }
+      kick();
+    });
+    canvas.addEventListener('pointerup', () => { const d = drag; drag = null; if (d && d.moved <= 5 && d.g) open(d.g); });
+    canvas.addEventListener('pointercancel', () => { drag = null; });
+    canvas.addEventListener('pointerleave', () => { if (!drag) setHot(0); });
+    pins.forEach(p => { const g = +p.dataset.g; ['pointerenter', 'focus'].forEach(n => p.addEventListener(n, () => setHot(g))); ['pointerleave', 'blur'].forEach(n => p.addEventListener(n, () => setHot(0))); });
+    new ResizeObserver(kick).observe(canvas);
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) kick(); }).observe(canvas);
+  }
+
+  const start = () => {
+    paint();
+    let ok = false;
+    try { ok = init(); } catch (err) { console.warn('3D board unavailable, showing flat view.', err); }
+    if (ok) { bind(); kick(); return; }
+    const fresh = canvas.cloneNode(); canvas.replaceWith(fresh); // a canvas can't switch context type
+    gl = null; flat(fresh);
+  };
+  const fonts = document.fonts ? Promise.race([document.fonts.load('700 40px "Saira Semi Condensed"'), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+  fonts.then(start, start);
+})();
+</script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* headshot: the space stays hidden until images/headshot.jpg exists */
+$$('.ph img').forEach(img => {
+  const miss = () => { img.closest('.about').classList.add('nophoto'); img.closest('.ph').remove(); };
+  if (img.complete && !img.naturalWidth) miss(); else img.addEventListener('error', miss);
+});
+
+const segment = (root, fn) => $$('.seg button', root).forEach(b => b.addEventListener('click', () => { $$('.seg button', root).forEach(x => x.setAttribute('aria-pressed', x === b)); fn(+b.dataset.v); }));
+
+/* DeviceNet */
+{ const d = $('#d1'), st = $('.status', d);
+  segment(d, v => { $('.chain', d).classList.toggle('fail', !v); $('.ext', d).setAttribute('aria-hidden', !v); st.classList.toggle('ok', !!v); st.textContent = v ? 'Achieves certification' : 'Fails ODVA conformance'; }); }
+
+/* 15 mm fit: 14 x 12 cell stage, board covers columns 2-11 and rows 1-5 */
+{ const fit = $('#fit'), st = $('#d2 .status');
+  const parts = [['RJ45 jack', 4, 5, 0, 7, 2, 1, 'jack'], ['Magnetics', 3, 3, 4, 7, 6, 1, ''], ['Ethernet PHY', 3, 3, 7, 7, 9, 1, ''], ['Termination', 4, 2, 10, 7, 6, 4, 'sm'], ['ESD', 2, 2, 10, 9, 10, 4, 'sm']]
+    .map(([name, w, h, hx, hy, sx, sy, cls]) => ({ name, w, h, hx, hy, sx, sy, x: hx, y: hy, el: Object.assign(document.createElement('button'), { type: 'button', className: 'part ' + cls, textContent: name }) }));
+  const inside = p => p.x >= 2 && p.y >= 1 && p.x + p.w <= 12 && p.y + p.h <= 6;
+  const hit = (a, b) => a !== b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const put = p => { p.el.style.left = p.x / 14 * 100 + '%'; p.el.style.top = p.y / 12 * 100 + '%'; };
+  const check = () => {
+    let good = 0, clash = false;
+    parts.forEach(p => { const over = parts.some(q => hit(p, q)), edge = p.name === 'RJ45 jack' && inside(p) && p.x !== 2, ok = inside(p) && !over && !edge; if (over || edge) clash = true; p.el.classList.toggle('bad', over || edge); good += ok; });
+    st.classList.toggle('ok', good === 5);
+    st.textContent = good === 5 ? 'It fits: a complete interface in 15 mm' : clash ? `${good} of 5 placed. Fix the outlined parts.` : `${good} of 5 parts placed`;
+  };
+  parts.forEach(p => {
+    p.el.style.width = p.w / 14 * 100 + '%'; p.el.style.height = p.h / 12 * 100 + '%'; put(p); fit.append(p.el);
+    let g = null;
+    p.el.addEventListener('pointerdown', e => { g = { x: e.clientX, y: e.clientY, px: p.x, py: p.y }; p.el.setPointerCapture(e.pointerId); p.el.classList.add('drag'); });
+    p.el.addEventListener('pointermove', e => { if (!g) return; const c = fit.clientWidth / 14; p.x = Math.max(0, Math.min(14 - p.w, g.px + (e.clientX - g.x) / c)); p.y = Math.max(0, Math.min(12 - p.h, g.py + (e.clientY - g.y) / c)); put(p); });
+    const end = () => { if (!g) return; g = null; p.el.classList.remove('drag'); p.x = Math.round(p.x); p.y = Math.round(p.y); put(p); check(); };
+    p.el.addEventListener('pointerup', end); p.el.addEventListener('pointercancel', end);
+    p.el.addEventListener('keydown', e => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!m) return; e.preventDefault(); p.x = Math.max(0, Math.min(14 - p.w, p.x + m[0])); p.y = Math.max(0, Math.min(12 - p.h, p.y + m[1])); put(p); check(); });
+  });
+  const all = (a, b) => { parts.forEach(p => { p.x = p[a]; p.y = p[b]; put(p); }); check(); };
+  $('#solve').addEventListener('click', () => all('sx', 'sy')); $('#reset').addEventListener('click', () => all('hx', 'hy')); }
+
+/* dual-source power */
+{ const d = $('#d3'), st = $('.status', d), cut = [[0, 0], [0, 0]]; let dual = 0;
+  const draw = () => {
+    $$('.sup', d).forEach(b => { const p = +b.dataset.p, s = +b.dataset.s, none = s && !dual; b.disabled = !!none; b.setAttribute('aria-pressed', !none && !!cut[p][s]); b.innerHTML = `<span>${none ? 'No second source' : 'Supplier ' + (s + 1)}</span><b>${none ? '' : cut[p][s] ? 'Cut off' : 'Available'}</b>`; });
+    const stop = cut.map((c, p) => c[0] && (!dual || c[1]) ? 'AB'[p] : '').filter(Boolean), any = cut.some(c => c[0] || (dual && c[1]));
+    st.classList.toggle('ok', !stop.length);
+    st.textContent = stop.length ? `Part ${stop.join(' and ')} unavailable: supply gap once inventory runs out` : any ? 'Second source covers it: production continues' : dual ? 'Both parts have a backup' : 'Supply is fine, but there is no backup';
+  };
+  $$('.sup', d).forEach(b => b.addEventListener('click', () => { cut[b.dataset.p][b.dataset.s] ^= 1; draw(); }));
+  segment(d, v => { dual = v; draw(); }); draw(); }
+
+/* skills: every entry traces to a resume line */
+{ const SO = 'Softing', LH = 'LHP Engineering Solutions', AG = 'Agilent Technologies', RS = 'RS Components';
+  const data = {
+    'Board design': {
+      '6–8 layer PCB layout': [[SO, 'Developed 4 industrial-communication boards, with a fifth in progress.']],
+      'Mixed-signal design': [[SO, 'Own schematics and layout for 6–8 layer mixed-signal and power boards.']],
+      'Power design': [[SO, 'Redesigned power circuitry to dual-source two single-source parts, then recertified it.'], [LH, 'Developed inverter test cases for a power-electronics program.']],
+      'Ethernet PHY': [[SO, 'Re-laid a PHY design for manufacturability and sourcing flexibility.'], [SO, 'Fit a complete RJ45 interface into a 15 mm envelope.']],
+      'Altium Designer': [[LH, 'Recreated circuits for analysis, simulation and design review.'], ['Certification', 'Altium Designer Essentials.']] },
+    'Interfaces': {
+      'CAN': [[SO, 'Added an external CAN-controller stage that got a stalled scanner certified.'], [LH, 'Investigated CAN behavior on ECU benches with automated verification.']],
+      'J1939': [[LH, 'Investigated J1939 communication behavior during ECU testing.']],
+      'DeviceNet': [[SO, 'Isolated conformance failures in a scanner module and took it through certification.']],
+      'Modbus TCP/IP': [[SO, 'Fit a complete RJ45 Ethernet interface into a new platform’s 15 mm envelope.']] },
+    'Test, safety and certification': {
+      'Bring-up and V&V': [[SO, 'Own prototype bring-up and V&V, and wrote the team’s bring-up checklists.'], [LH, 'Built hardware bench setups for ECU testing.']],
+      'UL, CE, FCC, ATEX/IECEx': [[SO, 'Coordinate directly with test labs through approval.'], [SO, 'Two redesigned products passed on first submission.']],
+      'ODVA conformance': [[SO, 'Diagnosed conformance failures and took the fix through certification.']],
+      'ISO 26262': [[LH, 'Hardware safety analysis for automotive client programs.'], ['Certification', 'IEEE Fundamentals of Automotive Functional Safety Control Systems.']],
+      'FMEDA and FMEA': [[LH, 'Calculated FIT rates and hardware safety metrics in Medini for a motorcycle OEM.']] },
+    'Components and tools': {
+      'Obsolescence management': [[SO, 'Built and own the process that tracks the entire parts database.'], [AG, 'Assessed obsolescence risk and found alternate parts.'], [RS, 'Managed EOL, LTB and PCN records.']],
+      'BOM strategy': [[SO, 'Own BOM strategy for new and existing products.'], [AG, 'Scrubbed BOMs for global product designs.']],
+      'JIRA': [[SO, 'Built the component lifecycle process on it.']],
+      'MATLAB and JAZZ': [[LH, 'Developed inverter test cases.']],
+      'LabVIEW': [[LH, 'Motor control for a sensor-evaluation R&D program.']] } };
+  const proof = $('#proof'), root = $('#groups');
+  const narrow = matchMedia('(max-width:960px)'), place = () => { const c = $('.chip[aria-pressed=true]'); (narrow.matches && c ? c.closest('.grp') : $('.skills')).append(proof); };
+  narrow.addEventListener('change', place);
+  const show = (name, list, btn) => { $$('.chip').forEach(c => c.setAttribute('aria-pressed', c === btn)); proof.replaceChildren(Object.assign(document.createElement('h3'), { textContent: name }), ...list.map(([w, t]) => { const p = document.createElement('p'); p.append(Object.assign(document.createElement('b'), { textContent: w }), t); return p; })); place(); };
+  Object.entries(data).forEach(([g, items]) => {
+    const box = document.createElement('div'); box.className = 'grp'; box.innerHTML = `<h3>${g}</h3><div class="chips"></div>`;
+    Object.entries(items).forEach(([n, l]) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'chip', textContent: n }); b.addEventListener('click', () => show(n, l, b)); box.lastChild.append(b); if (n === 'Power design') show.first = () => show(n, l, b); });
+    root.append(box);
+  });
+  show.first(); }
+
+/* two-joint arm: inverse kinematics */
+{ const svg = $('#arm'), O = [280, 318], A = 128, B = 106; let tx = 400, ty = 150, x = 400, y = 150, idle = true, raf = 0, on = false; const trail = [];
+  const set = (el, o) => Object.entries(o).forEach(([k, v]) => el.setAttribute(k, v));
+  const draw = () => {
+    let dx = x - O[0], dy = Math.min(y, 300) - O[1]; let r = Math.hypot(dx, dy); const c = Math.max(48, Math.min(A + B - 2, r)); dx *= c / r; dy *= c / r; r = c;
+    const side = draw.side = Math.abs(dx) > 30 ? Math.sign(dx) : draw.side || 1;
+    const a = Math.atan2(dy, dx) - side * Math.acos(Math.max(-1, Math.min(1, (A * A + r * r - B * B) / (2 * A * r))));
+    draw.a = draw.a === undefined ? a : draw.a + Math.atan2(Math.sin(a - draw.a), Math.cos(a - draw.a)) * (calm ? 1 : .3);
+    const jx = O[0] + A * Math.cos(draw.a), jy = O[1] + A * Math.sin(draw.a), e = Math.atan2(O[1] + dy - jy, O[0] + dx - jx), ex = jx + B * Math.cos(e), ey = jy + B * Math.sin(e);
+    set($('#l1'), { x1: O[0], y1: O[1], x2: jx, y2: jy }); set($('#l2'), { x1: jx, y1: jy, x2: ex, y2: ey });
+    ['#j', '#j2'].forEach(i => set($(i), { cx: jx, cy: jy })); $('#grip').setAttribute('transform', `translate(${ex} ${ey}) rotate(${e * 57.2958})`);
+    trail.push(`${ex.toFixed(1)} ${ey.toFixed(1)}`); if (trail.length > 70) trail.shift(); $('#trail').setAttribute('d', 'M' + trail.join('L'));
+  };
+  const loop = t => { if (idle && !calm) { tx = 280 + Math.cos(t / 1500) * 150; ty = 165 + Math.sin(t / 750) * 62; } x += (tx - x) * (calm ? 1 : .12); y += (ty - y) * (calm ? 1 : .12); draw(); raf = on && !calm ? requestAnimationFrame(loop) : 0; };
+  svg.addEventListener('pointermove', e => { const b = svg.getBoundingClientRect(); idle = false; tx = (e.clientX - b.left) / b.width * 560; ty = (e.clientY - b.top) / b.height * 380; if (calm) loop(0); });
+  svg.addEventListener('pointerleave', () => { idle = true; });
+  new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(svg); draw(); }
+</script>
+</body>
+</html>
